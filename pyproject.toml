@@ -18,5 +18,6 @@ known-first-party = ["app", "ml", "tests"]
 
 [tool.pytest.ini_options]
 addopts = "-ra --import-mode=importlib"
+pythonpath = ["backend", "."]
 markers = ["slow: trains a model; deselect with -m 'not slow'"]
 filterwarnings = ["ignore::DeprecationWarning"]
