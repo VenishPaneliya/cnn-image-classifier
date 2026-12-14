@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    environment:
+      MODEL_PATH: /app/models/${MODEL_FILE:-imageclassifier.keras}
+      METADATA_PATH: /app/models/metadata.json
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      ENVIRONMENT: production
+    volumes:
+      # Trained artifacts from `python -m ml.train` (read-only in the container).
+      - ./models:/app/models:ro
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "${FRONTEND_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
