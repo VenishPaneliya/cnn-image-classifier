@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+coverage/
+
+# Data and model artifacts (large; keep out of git)
+data/*
+!data/README.md
+models/*
+!models/.gitkeep
+logs/
+
+# Environment and editors
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.ipynb_checkpoints/
